@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monitoramento de Ambientes - IoT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --cor-principal: #00796b;
+            --cor-secundaria: #26a69a;
+            --cor-accento: #ff7043;
+            --cor-fundo: #f5f7fa;
+            --cor-branca: #ffffff;
+            --cor-texto: #263238;
+            --cor-texto-secundario: #546e7a;
+            --sombra-suave: rgba(0, 0, 0, 0.1);
+            --transicao: 0.3s ease;
+            --border-radius: 12px;
+            --font-titulo: 'Poppins', sans-serif;
+            --font-corpo: 'Open Sans', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-corpo);
+            background: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--cor-principal), var(--cor-secundaria));
+            color: var(--cor-branca);
+            padding: 1.5rem 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 8px var(--sombra-suave);
+            user-select: none;
+        }
+
+        header h1 {
+            font-family: var(--font-titulo);
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin: 0 0 0.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        header h1 i {
+            font-size: 1.6rem;
+            color: var(--cor-accento);
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        header img {
+            height: 60px;
+            max-width: 180px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.15));
+        }
+
+        nav.menu {
+            display: flex;
+            justify-content: center;
+            background: var(--cor-branca);
+            box-shadow: 0 2px 6px var(--sombra-suave);
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--cor-secundaria) transparent;
+        }
+
+        nav.menu::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        nav.menu::-webkit-scrollbar-thumb {
+            background-color: var(--cor-secundaria);
+            border-radius: 3px;
+        }
+
+        nav.menu a {
+            flex: 1 0 auto;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--cor-texto-secundario);
+            font-weight: 600;
+            font-family: var(--font-titulo);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 3px solid transparent;
+            transition: color var(--transicao), border-color var(--transicao), background-color var(--transicao);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        nav.menu a:hover,
+        nav.menu a:focus {
+            color: var(--cor-principal);
+            border-bottom-color: var(--cor-accento);
+            background-color: #e0f2f1;
+            outline: none;
+        }
+
+        nav.menu a.active {
+            color: var(--cor-principal);
+            border-bottom-color: var(--cor-accento);
+            font-weight: 700;
+            background-color: #b2dfdb;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2.5rem auto 3rem;
+            padding: 2rem 2.5rem;
+            background: var(--cor-branca);
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 24px var(--sombra-suave);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .container:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .container h2 {
+            font-family: var(--font-titulo);
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--cor-principal);
+            text-align: center;
+        }
+
+        .sensor {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .sensor h3 {
+            font-family: var(--font-titulo);
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--cor-secundaria);
+            letter-spacing: 0.03em;
+        }
+
+        iframe {
+            width: 100%;
+            max-width: 480px;
+            height: 280px;
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px var(--sombra-suave);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: block;
+            margin: 0 auto;
+            background-color: #fff;
+        }
+
+        iframe:hover,
+        iframe:focus {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+            outline: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsividade */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 1.5rem 1.5rem;
+                margin: 2rem 1rem 2.5rem;
+            }
+
+            iframe {
+                max-width: 100%;
+                height: 240px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.4rem;
+                flex-wrap: wrap;
+                gap: 0.3rem;
+            }
+
+            header img {
+                height: 50px;
+                margin-top: 0.5rem;
+            }
+
+            nav.menu a {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .container h2 {
+                font-size: 1.5rem;
+            }
+
+            .sensor h3 {
+                font-size: 1.1rem;
+            }
+
+            iframe {
+                height: 200px;
+            }
+        }
+    </style>
+    <script>
+        function showEnvironment(env) {
+            const environments = document.getElementsByClassName('environment');
+            const menuLinks = document.querySelectorAll('nav.menu a');
+            for (let i = 0; i < environments.length; i++) {
+                environments[i].classList.add('hidden');
+            }
+            document.getElementById(env).classList.remove('hidden');
+
+            menuLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick').includes(env)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.onload = () => showEnvironment('ambiente1');
+    </script>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-seedling"></i> Monitoramento de Ambientes - IoT</h1>
+        <img src="imagens/logoIFFAR.png" alt="Instituto Federal Farroupilha - Campus Panambi" />
+    </header>
+
+    <nav class="menu">
+        <a href="javascript:void(0)" onclick="showEnvironment('ambiente1')"><i class="fas fa-laptop-code"></i> Ambiente 1</a>
+        <a href="javascript:void(0)" onclick="showEnvironment('ambiente2')"><i class="fas fa-tree"></i> Ambiente 2</a>
+        <a href="javascript:void(0)" onclick="showEnvironment('ambiente3')"><i class="fas fa-flask"></i> Ambiente 3</a>
+        <a href="javascript:void(0)" onclick="showEnvironment('ambiente4')"><i class="fas fa-warehouse"></i> Ambiente 4</a>
+    </nav>
+
+    <section id="ambiente1" class="container environment">
+        <h2>Nome do Ambiente: Laboratório de TI</h2>
+
+        <div class="sensor">
+            <h3>Sensor 1 - Distância</h3>
+            <iframe src="https://thingspeak.com/channels/3035841/widgets/1122841"></iframe>
+        </div>
+
+        <div class="sensor">
+            <h3>Sensor 2 - Umidade Relativa</h3>
+            <iframe src="https://thingspeak.com/channels/3035841/widgets/1122843"></iframe>
+        </div>
+
+        <div class="sensor">
+            <h3>Sensor 3 - Temperatura</h3>
+            <iframe src="https://thingspeak.com/channels/3035841/widgets/1122844"></iframe>
+        </div>
+
+        <div class="sensor">
+            <h3>Sensor 4 - Pressão</h3>
+            <iframe src="https://thingspeak.com/channels/1883746/charts/4?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=Press%C3%A3o+Simulada+Tinkercad&type=line&yaxis=hPa"></iframe>
+        </div>
+
+        <div class="sensor">
+            <h3>Sensor 5 - Luminosidade</h3>
+            <iframe src="https://thingspeak.com/channels/1883746/charts/5?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&title=Luminosidade+Simulada+Tinkercad&type=line&yaxis=lux"></iframe>
+        </div>
+    </section>
+
+    <section id="ambiente2" class="container environment hidden">
+        <h2>Nome do Ambiente: Ambiente 2</h2>
+        <p>Conteúdo do Ambiente 2.</p>
+    </section>
+
+    <section id="ambiente3" class="container environment hidden">
+        <h2>Nome do Ambiente: Ambiente 3</h2>
+        <p>Conteúdo do Ambiente 3.</p>
+    </section>
+
+    <section id="ambiente4" class="container environment hidden">
+        <h2>Nome do Ambiente: Ambiente 4</h2>
+        <p>Conteúdo do Ambiente 4.</p>
+    </section>
+</body>
+</html>
